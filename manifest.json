@@ -1,0 +1,22 @@
+{
+  "name": "GoalOS — Personal Finance Goal OS",
+  "short_name": "GoalOS",
+  "description": "Virtually allocate your money toward life goals. Offline-first, private, no backend.",
+  "id": "/",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6fb",
+  "theme_color": "#4f46e5",
+  "categories": ["finance", "productivity", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Dashboard", "url": "dashboard.html" },
+    { "name": "Goals", "url": "goals.html" },
+    { "name": "Allocation", "url": "allocation.html" }
+  ]
+}

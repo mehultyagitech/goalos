@@ -1,0 +1,18 @@
+<!--
+  header.html — reference markup for the top bar (search + theme toggle).
+  Rendered at runtime by js/ui.js → renderShell(). See sidebar.html note.
+-->
+<header class="app-header">
+  <button class="btn ghost icon menu-toggle" id="menuToggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+  <div>
+    <div class="page-title">Dashboard</div>
+    <div class="breadcrumb">GoalOS · Dashboard</div>
+  </div>
+  <span class="spacer"></span>
+  <label class="search hide-sm">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="search" id="globalSearch" placeholder="Search…" aria-label="Search" autocomplete="off">
+    <kbd>/</kbd>
+  </label>
+  <button class="btn ghost icon" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
+</header>

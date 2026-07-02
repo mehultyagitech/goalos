@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "user": "mehul",
+  "settings": { "theme": "system", "currency": "INR" },
+  "goals": [
+    { "id": "gl_house", "name": "Dream House", "target": 8000000, "deadline": "2030-06-01T00:00:00.000Z", "priority": "High", "color": "#4f46e5", "icon": "fa-house", "monthly": 45000, "notes": "3BHK near the city center." },
+    { "id": "gl_retire", "name": "Retirement", "target": 20000000, "deadline": "2045-01-01T00:00:00.000Z", "priority": "High", "color": "#0ea5e9", "icon": "fa-umbrella-beach", "monthly": 30000, "notes": "Financial independence corpus." },
+    { "id": "gl_emergency", "name": "Emergency Fund", "target": 600000, "deadline": "2026-12-01T00:00:00.000Z", "priority": "High", "color": "#10b981", "icon": "fa-shield-heart", "monthly": 20000, "notes": "6 months of expenses." },
+    { "id": "gl_vacation", "name": "Vacation", "target": 300000, "deadline": "2027-03-01T00:00:00.000Z", "priority": "Medium", "color": "#f59e0b", "icon": "fa-plane", "monthly": 10000, "notes": "Two weeks in Japan." }
+  ],
+  "assets": [
+    { "id": "as_savings", "name": "HDFC Savings", "type": "Savings Account", "value": 450000, "interestRate": 3.5, "expectedReturn": 3.5, "institution": "HDFC Bank", "notes": "Primary account." },
+    { "id": "as_fd", "name": "SBI Fixed Deposit", "type": "FD", "value": 700000, "interestRate": 7.1, "expectedReturn": 7.1, "institution": "SBI", "notes": "Matures 2027." },
+    { "id": "as_gold", "name": "Sovereign Gold", "type": "Gold", "value": 520000, "interestRate": 0, "expectedReturn": 9, "institution": "RBI SGB", "notes": "24k equivalent." },
+    { "id": "as_mf", "name": "Index Mutual Fund", "type": "Mutual Fund", "value": 1350000, "interestRate": 0, "expectedReturn": 12, "institution": "Nifty 50 Index", "notes": "Monthly SIP." }
+  ],
+  "allocations": [
+    { "id": "al_1", "assetId": "as_savings", "goalId": "gl_emergency", "amount": 350000 },
+    { "id": "al_2", "assetId": "as_savings", "goalId": "gl_vacation", "amount": 90000 },
+    { "id": "al_3", "assetId": "as_fd", "goalId": "gl_house", "amount": 500000 },
+    { "id": "al_4", "assetId": "as_fd", "goalId": "gl_retire", "amount": 180000 },
+    { "id": "al_5", "assetId": "as_gold", "goalId": "gl_house", "amount": 300000 },
+    { "id": "al_6", "assetId": "as_gold", "goalId": "gl_vacation", "amount": 120000 },
+    { "id": "al_7", "assetId": "as_mf", "goalId": "gl_house", "amount": 700000 },
+    { "id": "al_8", "assetId": "as_mf", "goalId": "gl_retire", "amount": 600000 }
+  ],
+  "activity": [
+    { "id": "ac_seed", "type": "seed", "message": "Welcome to GoalOS — sample plan loaded.", "ts": 1751414400000 }
+  ],
+  "createdAt": "2026-07-01T00:00:00.000Z"
+}
