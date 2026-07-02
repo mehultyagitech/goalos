@@ -103,6 +103,18 @@ Then open <http://localhost:8080>.
 | `charts.js` | Lazy Chart.js loader + themed factories |
 | `login.js` · `dashboard.js` · `goals.js` · `assets.js` · `allocation.js` · `reports.js` · `settings.js` · `about.js` | Page controllers |
 
+## ☁️ Optional cloud sync (Supabase)
+
+GoalOS is offline-first, but you can optionally sync a profile across devices with a **free Supabase project** — no server code required.
+
+1. Create a free project at [supabase.com](https://supabase.com).
+2. In **Project Settings → API**, copy the **Project URL** and **anon public** key.
+3. In **SQL Editor**, run the one-time snippet shown in **Settings → Cloud Sync → Setup guide** (creates a `goalos_sync` table with row-level security).
+4. In GoalOS, open **Settings → Cloud Sync**, paste the URL + key, choose a **Sync key** (any shared phrase — use the same on every device), and click **Save & test**.
+5. Use **Push now / Pull now**, or enable **Auto-sync** to push on every change and pull the latest on load (last-write-wins).
+
+Keys are stored only on your device. The anon key is safe to use in a browser app; the **Sync key** namespaces your rows, so pick something hard to guess for extra privacy.
+
 ## 💾 Data & privacy
 
 - Each profile is stored under its own key: `goalos_mehul`, `goalos_hashika`.

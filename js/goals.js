@@ -112,8 +112,8 @@ function openForm(goal = null) {
   const form = U.el("form", { class: "form-grid", id: "goalForm" });
   form.innerHTML = `
     <div class="field full"><label>Goal name</label><input class="input" name="name" required maxlength="60" value="${U.escapeHtml(g.name)}" placeholder="e.g. Dream House"></div>
-    <div class="field"><label>Target amount (${d.settings.currency})</label><input class="input" name="target" type="number" min="1" step="1000" required value="${g.target}"></div>
-    <div class="field"><label>Monthly contribution</label><input class="input" name="monthly" type="number" min="0" step="500" value="${g.monthly}"></div>
+    <div class="field"><label>Target amount (${d.settings.currency})</label><input class="input" name="target" type="number" min="1" step="any" inputmode="decimal" required value="${g.target}"></div>
+    <div class="field"><label>Monthly contribution</label><input class="input" name="monthly" type="number" min="0" step="any" inputmode="decimal" value="${g.monthly}"></div>
     <div class="field"><label>Deadline</label><input class="input" name="deadline" type="date" value="${(g.deadline || "").slice(0, 10)}"></div>
     <div class="field"><label>Priority</label><select class="select" name="priority">${PRIORITIES.map((p) => `<option ${p === g.priority ? "selected" : ""}>${p}</option>`).join("")}</select></div>
     <div class="field full"><label>Color</label><div class="swatches" data-color>${COLORS.map((c) => `<span class="swatch ${c === g.color ? "sel" : ""}" data-c="${c}" style="background:${c}"></span>`).join("")}</div></div>

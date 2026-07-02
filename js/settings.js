@@ -5,6 +5,7 @@
 import { load, update, exportData, importData, resetData, backup, restore, hasBackup, activeUser } from "./storage.js";
 import { pageHead, toast, confirmDialog } from "./ui.js";
 import { setTheme, getThemePref } from "./theme.js";
+import { mountCloud } from "./cloud-ui.js";
 import * as U from "./utils.js";
 
 const CURRENCIES = ["INR", "USD", "EUR", "GBP", "SGD", "AUD", "JPY"];
@@ -45,6 +46,8 @@ function render() {
         </div>
       </div>
 
+      <div class="card" id="cloudCard" style="grid-column:1/-1"></div>
+
       <div class="card" style="grid-column:1/-1;border-color:var(--danger)">
         <div class="card-head"><h3 style="color:var(--danger)"><i class="fa-solid fa-triangle-exclamation"></i> Danger zone</h3></div>
         <div class="row between wrap"><div><b>Reset to sample data</b>
@@ -54,6 +57,7 @@ function render() {
     </div>
     <input type="file" id="fileInput" accept="application/json,.json" class="hidden">`;
 
+  mountCloud(mount.querySelector("#cloudCard"));
   wire(d);
 }
 

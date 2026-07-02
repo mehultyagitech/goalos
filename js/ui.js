@@ -61,11 +61,12 @@ export function openModal({ title, body, footer, size = "", onClose }) {
 /** Confirmation dialog. @returns {Promise<boolean>} */
 export function confirmDialog({ title = "Are you sure?", message = "", confirmLabel = "Confirm", danger = false }) {
   return new Promise((resolve) => {
+    let result = false; // settled once, read by onClose so we resolve exactly once
     const cancel = el("button", { class: "btn ghost" }, "Cancel");
     const ok = el("button", { class: `btn ${danger ? "danger" : "primary"}` }, confirmLabel);
-    const m = openModal({ title, size: "sm", body: `<p class="muted" style="margin:0">${escapeHtml(message)}</p>`, footer: [cancel, ok], onClose: () => resolve(false) });
-    cancel.onclick = () => { m.close(); resolve(false); };
-    ok.onclick = () => { m.close(); resolve(true); };
+    const m = openModal({ title, size: "sm", body: `<p class="muted" style="margin:0">${escapeHtml(message)}</p>`, footer: [cancel, ok], onClose: () => resolve(result) });
+    cancel.onclick = () => m.close();
+    ok.onclick = () => { result = true; m.close(); };
   });
 }
 

@@ -79,7 +79,7 @@ function openAllocator(asset) {
         <label class="row between"><span><i class="fa-solid ${g.icon || "fa-flag"}" style="color:${g.color}"></i> ${U.escapeHtml(g.name)}</span>
           <span class="faint" style="font-size:.78rem">${U.formatCurrency(U.allocatedForGoal(d, g.id), cur, true)} funded</span></label>
         <div class="input-group"><span class="prefix">${U.currencySymbol(cur)}</span>
-          <input class="input alloc-in" type="number" min="0" step="1000" data-goal="${g.id}" value="${current[g.id] || 0}"></div>
+          <input class="input alloc-in" type="number" min="0" step="any" inputmode="decimal" data-goal="${g.id}" value="${current[g.id] || 0}"></div>
       </div>`).join("");
 
   const remainEl = form.querySelector("#remain");

@@ -92,9 +92,9 @@ function openForm(asset = null) {
   form.innerHTML = `
     <div class="field full"><label>Asset name</label><input class="input" name="name" required maxlength="60" value="${U.escapeHtml(a.name)}" placeholder="e.g. HDFC Savings"></div>
     <div class="field"><label>Type</label><select class="select" name="type">${TYPES.map((t) => `<option ${t === a.type ? "selected" : ""}>${t}</option>`).join("")}</select></div>
-    <div class="field"><label>Current value (${d.settings.currency})</label><input class="input" name="value" type="number" min="0" step="1000" required value="${a.value}"></div>
-    <div class="field"><label>Expected return (%)</label><input class="input" name="expectedReturn" type="number" min="0" step="0.1" value="${a.expectedReturn || 0}"></div>
-    <div class="field"><label>Interest rate (%)</label><input class="input" name="interestRate" type="number" min="0" step="0.1" value="${a.interestRate || 0}"></div>
+    <div class="field"><label>Current value (${d.settings.currency})</label><input class="input" name="value" type="number" min="0" step="any" inputmode="decimal" required value="${a.value}"></div>
+    <div class="field"><label>Expected return (%)</label><input class="input" name="expectedReturn" type="number" min="0" step="any" inputmode="decimal" value="${a.expectedReturn || 0}"></div>
+    <div class="field"><label>Interest rate (%)</label><input class="input" name="interestRate" type="number" min="0" step="any" inputmode="decimal" value="${a.interestRate || 0}"></div>
     <div class="field full"><label>Institution</label><input class="input" name="institution" maxlength="60" value="${U.escapeHtml(a.institution || "")}" placeholder="Bank, broker or issuer"></div>
     <div class="field full"><label>Notes</label><textarea class="input" name="notes" maxlength="240">${U.escapeHtml(a.notes || "")}</textarea></div>`;
   const save = U.el("button", { class: "btn primary", type: "submit", form: "assetForm" }, asset ? "Save changes" : "Add asset");

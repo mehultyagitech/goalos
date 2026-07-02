@@ -8,6 +8,7 @@ import { renderShell, toast } from "./ui.js";
 import { applyTheme, cycleTheme } from "./theme.js";
 import { destroyAll } from "./charts.js";
 import { debounce } from "./utils.js";
+import * as cloud from "./cloud.js";
 
 /** Lazy page-controller registry. */
 const PAGES = {
@@ -86,6 +87,29 @@ function wireThemeSync() {
   document.addEventListener("theme:changed", () => { destroyAll(); controller?.refresh?.(); });
 }
 
+/**
+ * Wire optional Supabase auto-sync: debounced push on change, plus a
+ * background pull that adopts cloud data only when it is strictly newer.
+ */
+function wireCloudSync() {
+  if (!cloud.getConfig().auto || !cloud.isConfigured()) return;
+  let suppress = false;
+  const pushSoon = debounce(() => {
+    if (suppress) return;
+    cloud.push().catch((e) => console.warn("Cloud push failed:", e.message));
+  }, 1500);
+  document.addEventListener("data:changed", pushSoon);
+
+  cloud.fetchRemote().then((remote) => {
+    if (!remote || remote.updated_at <= cloud.localStamp()) return;
+    suppress = true;
+    cloud.applyRemote(remote);
+    controller?.refresh?.();
+    toast({ message: "Synced latest data from the cloud.", type: "success", timeout: 1800 });
+    setTimeout(() => (suppress = false), 2500);
+  }).catch((e) => console.warn("Cloud pull failed:", e.message));
+}
+
 /** Boot the current page. */
 async function boot() {
   if (!getCurrentUser()) return toLogin();
@@ -98,6 +122,7 @@ async function boot() {
   try {
     const mod = await PAGES[page]?.();
     controller = mod?.default ? mod.default(view) : null;
+    wireCloudSync();
   } catch (err) {
     console.error(err);
     view.innerHTML = `<div class="card"><div class="state"><div class="ico"><i class="fa-solid fa-bug"></i></div>

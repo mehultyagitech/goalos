@@ -3,7 +3,7 @@
  * Precaches the app shell, runtime-caches CDN assets, and serves
  * cached content when the network is unavailable.
  */
-const VERSION = "goalos-v2";
+const VERSION = "goalos-v3";
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
 
@@ -15,6 +15,7 @@ const PRECACHE = [
   "js/app.js", "js/login.js", "js/storage.js", "js/utils.js", "js/ui.js", "js/theme.js",
   "js/charts.js", "js/dashboard.js", "js/goals.js", "js/assets.js", "js/allocation.js",
   "js/reports.js", "js/settings.js", "js/about.js", "js/register-sw.js",
+  "js/cloud.js", "js/cloud-ui.js",
   "data/sample-data.json",
 ];
 
